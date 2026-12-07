@@ -23,7 +23,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* card tilt */
 document.querySelectorAll('.sc').forEach(c=>{
-  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});
+  c.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});
   c.addEventListener('pointerleave',()=>c.style.transform='');
 });
 
