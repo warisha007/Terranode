@@ -3,12 +3,19 @@ const page=document.body.dataset.page;
 const links=[['solutions','Solutions'],['technology','Our tech'],['company','Company'],['resources','Resources']];
 const logo='<svg width="26" height="26" viewBox="0 0 32 32"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="currentColor"/><path d="M16 8c-4 4-5 9-1 16 1-5 4-9 8-11-3 0-5 1-7 3 0-3 0-5 0-8z" fill="#c6f35c"/></svg>Terranode';
 document.body.insertAdjacentHTML('afterbegin',
- `<nav><a class="logo" href="index.html">${logo}</a><div class="menu">${links.map(([k,t])=>`<a href="${k}.html"${k===page?' class="cur"':''}>${t}</a>`).join('')}</div><a class="talk" href="#talk">Let's talk <i>›</i></a></nav>`);
+ `<nav><a class="logo" href="index.html">${logo}</a><div class="menu">${links.map(([k,t])=>`<a href="${k}.html"${k===page?' class="cur"':''}>${t}</a>`).join('')}</div><a class="talk" href="#talk">Let's talk <i>›</i></a><button class="burger" aria-label="Menu"><i></i></button></nav>`);
 document.body.insertAdjacentHTML('beforeend',
  `<footer><div class="top"><div><a class="logo" href="index.html">${logo}</a><p>Field sensors, AI and transparent data that turn living ecosystems into verifiable climate and biodiversity evidence.</p></div>
  <div class="cols"><div><b>Product</b>${links.map(([k,t])=>`<a href="${k}.html">${t}</a>`).join('')}</div>
  <div><b>Contact</b><a href="mailto:hello@terranode.example">hello@terranode.example</a><a href="company.html">Careers</a><a href="resources.html">Press kit</a></div></div></div>
  <div class="bot">© 2026 Terranode · Nature × Technology</div></footer>`);
+
+/* mobile menu */
+const bg=document.querySelector('.burger'),mn=document.querySelector('.menu');
+bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''});
+mn.addEventListener('click',()=>{mn.classList.remove('open');bg.classList.remove('open');document.body.style.overflow=''});
+
+const nv=document.querySelector('nav');addEventListener('scroll',()=>nv.classList.toggle('sc2',scrollY>40),{passive:true});
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
